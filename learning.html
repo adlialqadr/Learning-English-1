@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning - Belajar Bahasa Inggris</title>
+  <link rel="stylesheet" href="learning.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Learning English</div>
+        <div class="menu">
+          <a href="index.html">Home</a>
+          <a href="aboutme.html">About Me</a>
+          <a href="learning.html">Learning</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-header">
+        <h1>English Learning Materials</h1>
+        <p>Enhance your English skills with vocabulary lessons, interactive quizzes, and downloadable study materials.</p>
+      </div>
+
+      <div class="learning-section">
+        <h2>Vocabulary</h2>
+        <p class="section-intro">Learn essential English vocabulary for everyday communication.</p>
+        <div class="vocab-grid">
+          <div class="vocab-card">
+            <h3>Basic Greetings</h3>
+            <ul>
+              <li><strong>Hello</strong> - Halo</li>
+              <li><strong>Good Morning</strong> - Selamat pagi</li>
+              <li><strong>Thank You</strong> - Terima kasih</li>
+              <li><strong>Please</strong> - Silakan / Tolong</li>
+            </ul>
+          </div>
+          <div class="vocab-card">
+            <h3>Common Phrases</h3>
+            <ul>
+              <li><strong>How are you?</strong> - Apa kabar?</li>
+              <li><strong>Nice to meet you</strong> - Senang berkenalan</li>
+              <li><strong>What is your name?</strong> - Siapa nama kamu?</li>
+              <li><strong>Where are you from?</strong> - Dari mana kamu?</li>
+            </ul>
+          </div>
+          <div class="vocab-card">
+            <h3>Daily Activities</h3>
+            <ul>
+              <li><strong>Eat</strong> - Makan</li>
+              <li><strong>Sleep</strong> - Tidur</li>
+              <li><strong>Study</strong> - Belajar</li>
+              <li><strong>Play</strong> - Bermain</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-section">
+        <h2>Interactive Quiz</h2>
+        <p class="section-intro">Test your knowledge with simple vocabulary quizzes.</p>
+        
+        <div id="quiz-levels" class="quiz-container">
+          <div class="quiz-card">
+            <h3>Quiz 1: Easy Level</h3>
+            <p>Test your basic understanding of everyday greetings.</p>
+            <button class="btn-secondary" 
+                    onmouseover="this.style.color='var(--accent)'" 
+                    onmouseout="this.style.color='white'" 
+                    onclick="startQuiz('easy')">Start Quiz</button>
+          </div>
+          <div class="quiz-card">
+            <h3>Quiz 2: Normal Level</h3>
+            <p>Practice words related to daily activities and simple phrases.</p>
+            <button class="btn-secondary" 
+                    onmouseover="this.style.color='var(--accent)'" 
+                    onmouseout="this.style.color='white'" 
+                    onclick="startQuiz('normal')">Start Quiz</button>
+          </div>
+          <div class="quiz-card">
+            <h3>Quiz 3: Hard Level</h3>
+            <p>Master advanced words and contexts for conversational skills.</p>
+            <button class="btn-secondary" 
+                    onmouseover="this.style.color='var(--accent)'" 
+                    onmouseout="this.style.color='white'" 
+                    onclick="startQuiz('hard')">Start Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-play-area" class="quiz-card" style="display: none; max-width: 600px; margin: 2rem auto 0; text-align: left;">
+          <h3 id="quiz-level-title" style="text-align: center;">Level</h3>
+          <p id="quiz-progress" style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--secondary);">Question 1 of 5</p>
+          <p id="quiz-question" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 1.5rem; color: var(--text);"></p>
+          
+          <div id="quiz-options" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+            </div>
+
+          <div style="text-align: center; margin-top: 1rem;">
+            <button class="btn-secondary" id="next-btn" 
+                    onmouseover="this.style.color='var(--accent)'" 
+                    onmouseout="this.style.color='white'" 
+                    onclick="nextQuestion()" style="display: none;">Next Question</button>
+          </div>
+        </div>
+
+        <div id="quiz-result-area" class="quiz-card" style="display: none; max-width: 500px; margin: 2rem auto 0;">
+          <h3>Quiz Completed!</h3>
+          <p id="quiz-score" style="font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 1rem 0;"></p>
+          <p id="quiz-evaluation-text" style="margin-bottom: 1.5rem;"></p>
+          <button class="btn-secondary" 
+                  onmouseover="this.style.color='var(--accent)'" 
+                  onmouseout="this.style.color='white'" 
+                  onclick="resetQuiz()">Back to Levels</button>
+        </div>
+      </div>
+
+      <div class="learning-section">
+        <h2>Download Materials</h2>
+        <p class="section-intro">Download comprehensive learning materials for offline study and practice.</p>
+        <div class="materials-grid">
+          <div class="material-card">
+            <div class="material-icon">📄</div>
+            <h3>Error Recognition</h3>
+            <p>Improve your grammar skills by identifying and correcting common mistakes in English sentences. Practice spotting errors to build accuracy and confidence in writing.</p>
+            <a href="Error Recognition.pdf" class="btn-download">Download PDF</a>
+          </div>
+          <div class="material-card">
+            <div class="material-icon">📚</div>
+            <h3>Degrees of Comparison</h3>
+            <p>Learn how to compare people, objects, and situations using positive, comparative, and superlative forms. Includes clear examples and easy-to-follow explanations.</p>
+            <a href="Degrees of Comparison.pdf" class="btn-download">Download PDF</a>
+          </div>
+          <div class="material-card">
+            <div class="material-icon">🎯</div>
+            <h3>Preferences</h3>
+            <p>Master how to express likes, dislikes, and personal choices in English. Explore useful expressions and everyday examples for effective communication.</p>
+            <a href="Preferences.pdf" class="btn-download">Download PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Copyright</p>
+  </footer>
+
+  <script>
+    // Data Soal 3 Level @ 5 Soal
+    const quizData = {
+      easy: [
+        { q: "Apa arti dari kata 'Hello'?", a: ["Selamat pagi", "Halo", "Terima kasih", "Silakan"], correct: 1 },
+        { q: "Bagaimana cara mengucapkan 'Selamat Pagi' dalam bahasa Inggris?", a: ["Good Afternoon", "Good Night", "Good Morning", "Goodbye"], correct: 2 },
+        { q: "Jika seseorang memberikan sesuatu, kita mengucapkan...", a: ["Thank You", "Please", "Hello", "Sorry"], correct: 0 },
+        { q: "Arti dari kata 'Please' adalah...", a: ["Makan", "Halo", "Silakan / Tolong", "Sama-sama"], correct: 2 },
+        { q: "Bahasa Inggris dari kata 'Tidur' adalah...", a: ["Eat", "Play", "Study", "Sleep"], correct: 3 }
+      ],
+      normal: [
+        { q: "Apa bahasa Inggris dari 'Apa kabar?'", a: ["What is your name?", "How are you?", "Where are you from?", "Nice to meet you"], correct: 1 },
+        { q: "Terjemahan dari 'Nice to meet you' adalah...", a: ["Senang berkenalan denganmu", "Siapa namamu?", "Dari mana asalmu?", "Selamat jalan"], correct: 0 },
+        { q: "Sita is going to the library. She wants to ... there.", a: ["Sleep", "Play", "Eat", "Study"], correct: 3 },
+        { q: "I ... rice every morning.", a: ["eat", "sleep", "play", "study"], correct: 0 },
+        { q: "Arti dari pertanyaan 'Where are you from?' adalah...", a: ["Mau ke mana kamu?", "Siapa nama kamu?", "Dari mana asal kamu?", "Apa pekerjaanmu?"], correct: 2 }
+      ],
+      hard: [
+        { q: "Choose the correct greeting for a formal business presentation in the morning:", a: ["What's up bro!", "Good morning, ladies and gentlemen", "Hi guys", "See ya!"], correct: 1 },
+        { q: "Complete the sentence: 'Could you ... pass me the salt, please?'", a: ["thank", "eat", "possibly", "play"], correct: 2 },
+        { q: "Which word best completes the daily activity: 'She always ... her vocabulary everyday.'", a: ["sleeps", "studies", "plays", "eats"], correct: 1 },
+        { q: "What is the most polite response to 'Thank you so much for your help'?", a: ["You're very welcome", "Nevermind", "Yes", "Hello"], correct: 0 },
+        { q: "Translate to English: 'Senang berkenalan dengan Anda, dari mana Anda berasal?'", a: ["How are you? Where do you live?", "Nice to meet you, where are you from?", "What is your name? Where are you?", "Good morning, see you later."], correct: 1 }
+      ]
+    };
+
+    let currentLevel = '';
+    let currentQuestionIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    // Fungsi memulai quiz sesuai level
+    function startQuiz(level) {
+      currentLevel = level;
+      currentQuestionIdx = 0;
+      score = 0;
+      
+      document.getElementById('quiz-levels').style.display = 'none';
+      document.getElementById('quiz-play-area').style.display = 'block';
+      document.getElementById('quiz-result-area').style.display = 'none';
+      
+      document.getElementById('quiz-level-title').innerText = `Quiz: ${level.toUpperCase()} Level`;
+      
+      loadQuestion();
+    }
+
+    // Fungsi memuat butir soal
+    function loadQuestion() {
+      answered = false;
+      document.getElementById('next-btn').style.display = 'none';
+      
+      const currentQuestions = quizData[currentLevel];
+      const qData = currentQuestions[currentQuestionIdx];
+      
+      document.getElementById('quiz-progress').innerText = `Question ${currentQuestionIdx + 1} of ${currentQuestions.length}`;
+      document.getElementById('quiz-question').innerText = qData.q;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      qData.a.forEach((option, idx) => {
+        const button = document.createElement('button');
+        button.innerText = option;
+        
+        // Inline style tombol opsi pilihan ganda
+        button.style.width = "100%";
+        button.style.padding = "0.75rem 1rem";
+        button.style.border = "1px solid var(--border)";
+        button.style.borderRadius = "0.5rem";
+        button.style.background = "white";
+        button.style.textAlign = "left";
+        button.style.cursor = "pointer";
+        button.style.fontSize = "0.95rem";
+        button.style.fontWeight = "500";
+        button.style.transition = "all 0.2s ease";
+        
+        button.onmouseover = () => { if(!answered) button.style.background = "var(--bg)"; };
+        button.onmouseout = () => { if(!answered) button.style.background = "white"; };
+        
+        button.onclick = () => selectOption(idx, button);
+        optionsContainer.appendChild(button);
+      });
+    }
+
+    // Fungsi memeriksa jawaban
+    function selectOption(selectedIdx, clickedButton) {
+      if (answered) return; 
+      answered = true;
+      
+      const currentQuestions = quizData[currentLevel];
+      const correctIdx = currentQuestions[currentQuestionIdx].correct;
+      const optionsContainer = document.getElementById('quiz-options');
+      const buttons = optionsContainer.getElementsByTagName('button');
+      
+      if (selectedIdx === correctIdx) {
+        score++;
+        clickedButton.style.background = "#d4edda"; 
+        clickedButton.style.borderColor = "#c3e6cb";
+        clickedButton.style.color = "#155724";
+      } else {
+        clickedButton.style.background = "#f8d7da"; 
+        clickedButton.style.borderColor = "#f5c6cb";
+        clickedButton.style.color = "#721c24";
+        
+        buttons[correctIdx].style.background = "#d4edda";
+        buttons[correctIdx].style.borderColor = "#c3e6cb";
+        buttons[correctIdx].style.color = "#155724";
+      }
+      
+      for (let btn of buttons) {
+        btn.style.cursor = "default";
+      }
+      
+      document.getElementById('next-btn').style.display = 'inline-flex';
+    }
+
+    // Navigasi soal selanjutnya
+    function nextQuestion() {
+      const currentQuestions = quizData[currentLevel];
+      currentQuestionIdx++;
+      
+      if (currentQuestionIdx < currentQuestions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    // Menampilkan halaman skor akhir
+    function showResult() {
+      document.getElementById('quiz-play-area').style.display = 'none';
+      document.getElementById('quiz-result-area').style.display = 'block';
+      
+      const totalQuestions = quizData[currentLevel].length;
+      const finalScore = (score / totalQuestions) * 100;
+      
+      document.getElementById('quiz-score').innerText = `Your Score: ${finalScore} / 100`;
+      
+      let evalText = "";
+      if(finalScore === 100) {
+        evalText = "Perfect! You mastered this level flawlessly! 🎯";
+      } else if (finalScore >= 60) {
+        evalText = "Good job! Keep practicing to get a perfect score! 👍";
+      } else {
+        evalText = "Don't give up! Review the vocabulary above and try again! 💪";
+      }
+      
+      document.getElementById('quiz-evaluation-text').innerText = evalText;
+    }
+
+    // Reset kembali ke menu utama level
+    function resetQuiz() {
+      document.getElementById('quiz-result-area').style.display = 'none';
+      document.getElementById('quiz-levels').style.display = 'grid';
+    }
+  </script>
+</body>
+</html>
